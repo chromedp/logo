@@ -22,10 +22,11 @@ being mechanized.
 ## Animation
 
 `chromedp.json` is the logo as a [Lottie](https://airbnb.io/lottie/)
-animation. The blue gear turns clockwise, once every 8 seconds, and the Chrome
-mark inside it turns counterclockwise, once every 12 seconds. The animation
-loops every 24 seconds, which is 3 turns of the gear and 2 turns of the mark,
-so it repeats with no jump. It is 200×200, at 30 frames per second.
+animation. The Chrome mark turns counterclockwise, once every 12 seconds, and
+the blue gear around it turns clockwise and slower, once every 18 seconds. The
+motion is slow, so that it stays subtle. The animation loops every 36 seconds,
+which is 3 turns of the mark and 2 turns of the gear, so it repeats with no
+jump. It is 200×200, at 30 frames per second.
 
 The shapes are vectors, made from the shapes of `chromedp.svg`, and the file
 holds no image. The home page of [chromedp.dev](https://chromedp.dev) plays

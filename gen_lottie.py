@@ -2,9 +2,10 @@
 """Generate chromedp.json, the chromedp logo as a Lottie animation.
 
 The animation is made from the shapes of chromedp.svg, so run gen.py first
-when the logo changes. The gear turns clockwise, once every 8 seconds, and the
-Chrome mark inside it turns counterclockwise, once every 12 seconds. The loop
-lasts 24 seconds, which is 3 turns of the gear and 2 turns of the mark, so it
+when the logo changes. The Chrome mark turns counterclockwise, once every 12
+seconds, and the gear around it turns clockwise and slower, once every 18
+seconds. The motion is slow, so that it stays subtle. The loop lasts 36
+seconds, which is 3 turns of the mark and 2 turns of the gear, so it
 repeats with no jump.
 
     python3 gen_lottie.py
@@ -18,10 +19,10 @@ import math
 import re
 
 FPS = 30
-LOOP = 24  # seconds
+LOOP = 36  # seconds
 FRAMES = FPS * LOOP
-GEAR_TURNS = 3  # clockwise, in one loop
-MARK_TURNS = 2  # counterclockwise, in one loop
+GEAR_TURNS = 2  # clockwise, in one loop
+MARK_TURNS = 3  # counterclockwise, in one loop
 
 
 def color(hex_color):
