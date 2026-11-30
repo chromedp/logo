@@ -16,12 +16,44 @@ being mechanized.
 | `chromedp.svg` | The logo, as a 200×200 SVG with a transparent background. |
 | `chromedp.png` | A 512px PNG render of the SVG.                      |
 | `gen.py`       | Python script that generates `chromedp.svg`.        |
+| `chromedp.json` | The logo as a Lottie animation. See [Animation](#animation). |
+| `gen_lottie.py` | Python script that generates `chromedp.json` from `chromedp.svg`. |
+
+## Animation
+
+`chromedp.json` is the logo as a [Lottie](https://airbnb.io/lottie/)
+animation. The blue gear turns clockwise, once every 8 seconds, and the Chrome
+mark inside it turns counterclockwise, once every 12 seconds. The animation
+loops every 24 seconds, which is 3 turns of the gear and 2 turns of the mark,
+so it repeats with no jump. It is 200×200, at 30 frames per second.
+
+The shapes are vectors, made from the shapes of `chromedp.svg`, and the file
+holds no image. The home page of [chromedp.dev](https://chromedp.dev) plays
+it, and a click there stops it. GitHub does not play a Lottie file in a
+README, so see it there.
+
+To play it on a page with [lottie-web](https://github.com/airbnb/lottie-web):
+
+```js
+import lottie from "lottie-web/build/player/lottie_light";
+
+lottie.loadAnimation({
+  container: document.getElementById("logo"),
+  renderer: "svg",
+  loop: true,
+  autoplay: true,
+  path: "chromedp.json",
+});
+```
 
 ## Regenerating
 
 ```sh
 python3 gen.py
 rsvg-convert -w 512 chromedp.svg -o chromedp.png
+python3 gen_lottie.py
 ```
+
+`gen_lottie.py` reads `chromedp.svg`, so run it after `gen.py`.
 
 The gear size, tooth count, and colors are variables at the top of `gen.py`.
